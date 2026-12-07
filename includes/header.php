@@ -43,6 +43,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <a href="/php/logout.php">Çıkış Yap</a>
             <?php else: ?>
                 <a href="/pages/giris.php">Giriş Yap</a>
+                <a href="/pages/kayit.php">Kayıt Ol</a>
             <?php endif; ?>
         </div>
     </div>
