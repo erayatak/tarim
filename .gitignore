@@ -1,0 +1,13 @@
+# İşletim sistemi dosyaları
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editör ve IDE klasörleri
+.vscode/
+.idea/
+
+# Geçici ve log dosyaları
+*.log
+*.tmp
+.env
