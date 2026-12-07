@@ -1,6 +1,6 @@
 .ana-baslik {
     font-weight: bold;
-    color: rgb(4, 226, 56);
+    color: #1b5e20;
     font-family: Arial, sans-serif;
 }
 
@@ -31,7 +31,7 @@ p {
 
 .ana-menu a {
     text-decoration: none;
-    color: rgb(13, 199, 13);
+    color: #1b5e20;
     font-family: Arial, sans-serif;
     font-weight: bold;
 }
@@ -55,7 +55,7 @@ p {
 
 .ust-menu-button a {
     display: inline-block;
-    background-color: rgb(4, 226, 56);
+    background-color: #1b5e20;
     color: white;
     text-decoration: none;
     padding: 10px 20px;
@@ -67,6 +67,7 @@ p {
 
 .ust-menu-button a:hover {
     background-color: rgb(215, 226, 4);
+    color: #1b5e20;
 }
 
 .logo-text a {
@@ -112,10 +113,21 @@ p {
     color: #fff;
 }
 
+.btn-ana:hover {
+    background-color: rgb(215, 226, 4);
+    color: #1b5e20;
+}
+
 .btn-ikincil {
     background-color: #e8f5e9;
     color: #1b5e20;
     border: 1px solid #1b5e20;
+}
+
+.btn-ikincil:hover {
+    background-color: rgb(215, 226, 4);
+    border-color: rgb(215, 226, 4);
+    color: #1b5e20;
 }
 
 .bolum {

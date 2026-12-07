@@ -13,7 +13,7 @@ body { margin: 0; background: #f4f6f5; color: #222; }
 .ust-bar .marka { font-weight: bold; font-size: 18px; }
 .ust-bar .menu { display: flex; gap: 18px; }
 .ust-bar .menu a { color: #e8f5e9; text-decoration: none; font-weight: bold; }
-.ust-bar .menu a:hover { color: #ffd54f; }
+.ust-bar .menu a:hover { color: rgb(215, 226, 4); }
 .kullanici-bilgi { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .cikis-btn { background: #c62828; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; }
 
@@ -31,8 +31,10 @@ body { margin: 0; background: #f4f6f5; color: #222; }
 }
 
 .btn { padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; font-size: 14px; }
-.btn-yesil { background: #2e7d32; color: #fff; }
-.btn-sari { background: #f59e0b; color: #fff; }
+.btn-yesil { background: #1b5e20; color: #fff; }
+.btn-yesil:hover { background: rgb(215, 226, 4); color: #1b5e20; }
+.btn-sari { background: rgb(215, 226, 4); color: #1b5e20; }
+.btn-sari:hover { background: #c0ca04; }
 .btn-kirmizi { background: #c62828; color: #fff; }
 
 table { width: 100%; border-collapse: collapse; background: #fff; }
