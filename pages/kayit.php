@@ -6,27 +6,33 @@ $sayfaBasligi = 'Kayıt Ol';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="ust-kisim">
+<div class="form-kutu">
     <h2>Kayıt Ol</h2>
 
     <?php if (isset($_GET['hata'])): ?>
-        <p style="color: red;"><?= htmlspecialchars($_GET['hata']) ?></p>
+        <div class="mesaj mesaj-hata"><?= htmlspecialchars($_GET['hata']) ?></div>
     <?php endif; ?>
 
-    <form action="/php/register.php" method="POST" style="max-width: 350px; margin: 20px auto; text-align: left;">
-        <label>Ad Soyad:</label><br>
-        <input type="text" name="ad_soyad" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+    <form action="/php/register.php" method="POST">
+        <div class="form-satir">
+            <label>Ad Soyad</label>
+            <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
+        </div>
 
-        <label>E-posta:</label><br>
-        <input type="email" name="e_posta" required style="width: 100%; padding: 8px; margin-bottom: 10px;"><br>
+        <div class="form-satir">
+            <label>E-posta</label>
+            <input type="email" name="e_posta" placeholder="ornek@mail.com" required>
+        </div>
 
-        <label>Şifre:</label><br>
-        <input type="password" name="sifre" minlength="6" required style="width: 100%; padding: 8px; margin-bottom: 15px;"><br>
+        <div class="form-satir">
+            <label>Şifre</label>
+            <input type="password" name="sifre" minlength="6" placeholder="En az 6 karakter" required>
+        </div>
 
-        <button type="submit" style="width: 100%; padding: 10px;">Kayıt Ol</button>
+        <button type="submit" class="form-btn">Kayıt Ol</button>
     </form>
 
-    <p>Zaten hesabın var mı? <a href="/pages/giris.php">Giriş Yap</a></p>
+    <p class="form-alt-link">Zaten hesabın var mı? <a href="/pages/giris.php">Giriş Yap</a></p>
 </div>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

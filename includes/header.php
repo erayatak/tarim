@@ -40,10 +40,11 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <div class="ust-menu-button">
             <?php if (isset($_SESSION['kullanici_id'])): ?>
-                <a href="/php/logout.php">Çıkış Yap</a>
+                <span><?= htmlspecialchars($_SESSION['ad_soyad'] ?? '') ?></span>
+                <a class="cikis-btn" href="/php/logout.php">Çıkış</a>
             <?php else: ?>
-                <a href="/pages/giris.php">Giriş Yap</a>
-                <a href="/pages/kayit.php">Kayıt Ol</a>
+                <a class="giris-btn" href="/pages/giris.php">Giriş Yap</a>
+                <a class="giris-btn" href="/pages/kayit.php">Kayıt Ol</a>
             <?php endif; ?>
         </div>
     </div>

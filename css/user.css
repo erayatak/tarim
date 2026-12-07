@@ -4,7 +4,8 @@ body { margin: 0; background: #f4f7f5; color: #222; }
 .ust-bar {
     background: #1b5e20;
     color: #fff;
-    padding: 14px 28px;
+    height: 60px;
+    padding: 0 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -15,7 +16,8 @@ body { margin: 0; background: #f4f7f5; color: #222; }
 .ust-bar .menu a { color: #e8f5e9; text-decoration: none; font-weight: bold; }
 .ust-bar .menu a:hover { color: rgb(215, 226, 4); }
 .kullanici-bilgi { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-.cikis-btn { background: #c62828; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; }
+.cikis-btn { background: #c62828; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 14px; }
+.cikis-btn:hover { background: #b71c1c; }
 
 .icerik { max-width: 1000px; margin: 28px auto; padding: 0 20px; }
 .kart-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
