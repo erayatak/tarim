@@ -11,10 +11,16 @@ require_once __DIR__ . '/includes/header.php';
         Ortak kullanılan tarım ekipmanlarının kullanım planını düzenli şekilde yöneten,
         tarih çakışmalarını otomatik önleyen web tabanlı otomasyon sistemi.
     </p>
+
+    
+    <?php
+    if
+    (!isset($_SESSION['kullanici_id'])): ?>
     <div class="buton-grup">
         <a href="/pages/giris.php" class="btn-ana">Giriş Yap</a>
         <a href="/pages/kayit.php" class="btn-ikincil">Kayıt Ol</a>
     </div>
+    <?php endif; ?>
 </section>
 
 <!-- Özellikler Bölümü -->
