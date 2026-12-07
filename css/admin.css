@@ -1,0 +1,49 @@
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #f4f6f5; color: #222; }
+
+.ust-bar {
+    background: #1b5e20;
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.ust-bar .marka { font-weight: bold; font-size: 18px; }
+.ust-bar .menu { display: flex; gap: 18px; }
+.ust-bar .menu a { color: #e8f5e9; text-decoration: none; font-weight: bold; }
+.ust-bar .menu a:hover { color: #ffd54f; }
+.kullanici-bilgi { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.cikis-btn { background: #c62828; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; }
+
+.icerik { max-width: 1000px; margin: 28px auto; padding: 0 20px; }
+.kart-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+.kart { background: #fff; padding: 18px; border-radius: 6px; border: 1px solid #ddd; }
+.kart h3, .kart h4 { margin: 0 0 8px 0; color: #1b5e20; }
+.kart-sayi { font-size: 28px; font-weight: bold; color: #222; }
+
+.kutu { background: #fff; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px; }
+.form-satir { margin-bottom: 12px; }
+.form-satir label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+.form-satir input, .form-satir select, .form-satir textarea {
+    width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;
+}
+
+.btn { padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; font-size: 14px; }
+.btn-yesil { background: #2e7d32; color: #fff; }
+.btn-sari { background: #f59e0b; color: #fff; }
+.btn-kirmizi { background: #c62828; color: #fff; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px 12px; border: 1px solid #ddd; text-align: left; font-size: 14px; }
+th { background: #e8f5e9; color: #1b5e20; }
+
+.durum { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; display: inline-block; }
+.durum-musait, .durum-onaylandi { background: #dcfce7; color: #166534; }
+.durum-bakimda, .durum-tamamlandi { background: #fef3c7; color: #92400e; }
+.durum-iptal { background: #fee2e2; color: #991b1b; }
+
+.mesaj { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; font-weight: bold; }
+.mesaj-basari { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.mesaj-hata { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }

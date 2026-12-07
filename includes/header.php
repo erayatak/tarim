@@ -24,7 +24,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <li><a href="/admin/panel.php">Yönetim Paneli</a></li>
                         <li><a href="/admin/ekipmanlar.php">Ekipmanlar</a></li>
                         <li><a href="/admin/talepler.php">Talepler</a></li>
-                        <li><a href="/admin/loglar.php">Loglar</a></li>
+                        <li><a href="/admin/kullanicilar.php">Kullanıcılar</a></li>
                     <?php else: ?>
                         <li><a href="/user/panel.php">Panel</a></li>
                         <li><a href="/user/ekipmanlar.php">Ekipmanlar</a></li>
