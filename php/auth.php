@@ -20,10 +20,22 @@ function yoneticiKontrol() {
     }
 }
 
-function kullaniciKontrol(){
+function kullaniciKontrol() {
     girisKontrol();
-  if ($_SESSION['rol'] !== 'kullanici') {
+    if ($_SESSION['rol'] !== 'kullanici') {
         header('Location: /admin/panel.php');
         exit;
+    }
 }
+
+// Giriş yapmış kullanıcıyı giriş/kayıt sayfasına sokma, kendi paneline yönlendir
+function misafirKontrol() {
+    if (isset($_SESSION['kullanici_id'])) {
+        if ($_SESSION['rol'] === 'yonetici') {
+            header('Location: /admin/panel.php');
+        } else {
+            header('Location: /user/panel.php');
+        }
+        exit;
+    }
 }

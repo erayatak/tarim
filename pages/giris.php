@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../php/auth.php';
+misafirKontrol(); // Zaten giriş yaptıysa kendi paneline yönlendir
+
 $sayfaBasligi = 'Giriş Yap';
 require_once __DIR__ . '/../includes/header.php';
 ?>
