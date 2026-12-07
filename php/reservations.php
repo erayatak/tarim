@@ -2,42 +2,47 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 
-// Sadece giriş yapmış kullanıcılar işlem yapabilir
-kullaniciKontrol();
+// Giriş yapmış herkes (kullanıcı veya yönetici) kendi yetkisindeki aksiyonu çalıştırabilir
+girisKontrol();
 
-// Sayfaya doğrudan adres çubuğundan (GET) girilirse geri gönder
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /user/talep-olustur.php');
+    header('Location: /index.php');
     exit;
 }
 
 $aksiyon     = $_POST['aksiyon'] ?? '';
 $kullaniciId = (int)$_SESSION['kullanici_id'];
+$rol         = $_SESSION['rol'] ?? '';
 
-// YENİ TALEP OLUŞTURMA VE ÇAKIŞMA KONTROLÜ
+// =======================================================
+// 1. KULLANICI: YENİ TALEP OLUŞTURMA VE ÇAKIŞMA KONTROLÜ
+// =======================================================
 if ($aksiyon === 'olustur') {
+    if ($rol !== 'kullanici') {
+        header('Location: /admin/panel.php');
+        exit;
+    }
+
     $ekipmanId = (int)($_POST['ekipman_id'] ?? 0);
     $baslangic = trim($_POST['baslangic_tarihi'] ?? '');
     $bitis     = trim($_POST['bitis_tarihi'] ?? '');
     $bugun     = date('Y-m-d');
 
-    // 1. ADIM: Boş alan ve tarih mantığı kontrolü
+    // Tarih kontrolleri
     if ($ekipmanId <= 0 || $baslangic === '' || $bitis === '') {
         header('Location: /user/talep-olustur.php?hata=Lütfen ekipman ve tarih alanlarını doldurun.');
         exit;
     }
-
     if ($baslangic < $bugun) {
         header('Location: /user/talep-olustur.php?hata=Geçmiş bir tarih için talep oluşturulamaz.');
         exit;
     }
-
     if ($bitis < $baslangic) {
         header('Location: /user/talep-olustur.php?hata=Bitiş tarihi, başlangıç tarihinden önce olamaz.');
         exit;
     }
 
-    // 2. ADIM: Ekipman veritabanında var mı ve durumu 'musait' mi?
+    // Ekipman gerçekten var mı ve müsait mi?
     $ekipmanSorgu = $pdo->prepare('SELECT ekipman_adi, durum FROM ekipmanlar WHERE ekipman_id = ?');
     $ekipmanSorgu->execute([$ekipmanId]);
     $ekipman = $ekipmanSorgu->fetch();
@@ -46,15 +51,12 @@ if ($aksiyon === 'olustur') {
         header('Location: /user/talep-olustur.php?hata=Seçilen ekipman bulunamadı.');
         exit;
     }
-
     if ($ekipman['durum'] !== 'musait') {
         header('Location: /user/talep-olustur.php?hata=Bu ekipman şu an bakımda olduğu için talep edilemez.');
         exit;
     }
 
-    // 3. ADIM: ÇAKIŞMA KONTROLÜ (Projenin ana algoritması)
-    // İki tarih aralığı şu şartta çakışır:
-    // Mevcut talebin başlangıcı <= yeni bitiş VE mevcut talebin bitişi >= yeni başlangıç
+    // Çakışma kontrolü (Mevcut başlangıç <= yeni bitiş VE mevcut bitiş >= yeni başlangıç)
     $cakismaSorgu = $pdo->prepare("
         SELECT baslangic_tarihi, bitis_tarihi
         FROM talepler
@@ -73,17 +75,65 @@ if ($aksiyon === 'olustur') {
         exit;
     }
 
-    // 4. ADIM: Çakışma yok -> Talebi otomatik 'onaylandi' olarak kaydet
+    // Çakışma yok -> Otomatik 'onaylandi' olarak kaydet
     $ekle = $pdo->prepare("
         INSERT INTO talepler (kullanici_id, ekipman_id, baslangic_tarihi, bitis_tarihi, durum)
         VALUES (?, ?, ?, ?, 'onaylandi')
     ");
     $ekle->execute([$kullaniciId, $ekipmanId, $baslangic, $bitis]);
 
-    $basariMesaji = "Uygun! {$ekipman['ekipman_adi']} için ({$baslangic} - {$bitis}) talebiniz otomatik onaylandı.";
-    header('Location: /user/talep-olustur.php?mesaj=' . urlencode($basariMesaji));
+    $basari = "Uygun! {$ekipman['ekipman_adi']} için ({$baslangic} - {$bitis}) talebiniz otomatik onaylandı.";
+    header('Location: /user/talep-olustur.php?mesaj=' . urlencode($basari));
     exit;
 }
 
-header('Location: /user/talep-olustur.php');
+// =======================================================
+// 2. KULLANICI: KENDİ TALEBİNİ İPTAL ETME
+// =======================================================
+if ($aksiyon === 'kullanici_iptal') {
+    if ($rol !== 'kullanici') {
+        header('Location: /admin/panel.php');
+        exit;
+    }
+
+    $talepId = (int)($_POST['talep_id'] ?? 0);
+
+    // Sadece kendi talebini iptal edebilmesi için WHERE içinde kullanici_id şartı var
+    $iptal = $pdo->prepare("
+        UPDATE talepler
+        SET durum = 'iptal'
+        WHERE talep_id = ? AND kullanici_id = ? AND durum = 'onaylandi'
+    ");
+    $iptal->execute([$talepId, $kullaniciId]);
+
+    header('Location: /user/taleplerim.php?mesaj=' . urlencode('Talebiniz iptal edildi.'));
+    exit;
+}
+
+// =======================================================
+// 3. YÖNETİCİ: TALEP DURUMU GÜNCELLEME (TAMAMLANDI / İPTAL)
+// =======================================================
+if ($aksiyon === 'admin_durum') {
+    if ($rol !== 'yonetici') {
+        header('Location: /user/panel.php');
+        exit;
+    }
+
+    $talepId   = (int)($_POST['talep_id'] ?? 0);
+    $yeniDurum = $_POST['yeni_durum'] ?? '';
+
+    // Sadece geçerli durum değerlerine izin ver
+    if (!in_array($yeniDurum, ['tamamlandi', 'iptal'], true)) {
+        header('Location: /admin/talepler.php?hata=Geçersiz durum.');
+        exit;
+    }
+
+    $guncelle = $pdo->prepare('UPDATE talepler SET durum = ? WHERE talep_id = ?');
+    $guncelle->execute([$yeniDurum, $talepId]);
+
+    header('Location: /admin/talepler.php?mesaj=' . urlencode('Talep durumu güncellendi.'));
+    exit;
+}
+
+header('Location: /index.php');
 exit;
