@@ -78,4 +78,81 @@ p {
 
 .footer {
     font-family: Arial, sans-serif;
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+    color: #555;
+}
+
+/* Ana sayfa içerik bölümleri */
+.alt-aciklama {
+    max-width: 650px;
+    margin: 12px auto 24px auto;
+    line-height: 1.6;
+    color: #444;
+}
+
+.buton-grup {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-ana, .btn-ikincil {
+    padding: 10px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+.btn-ana {
+    background-color: #1b5e20;
+    color: #fff;
+}
+
+.btn-ikincil {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #1b5e20;
+}
+
+.bolum {
+    max-width: 960px;
+    margin: 50px auto 0 auto;
+    padding: 0 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.bolum h3 {
+    color: #1b5e20;
+    margin-bottom: 20px;
+}
+
+.ozellik-izgara {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.ozellik-kart {
+    background: #f9fbf9;
+    border: 1px solid #d8e6da;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: left;
+}
+
+.ozellik-kart h4 {
+    margin: 0 0 8px 0;
+    color: #1b5e20;
+}
+
+.hakkinda p {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    color: #444;
 }
