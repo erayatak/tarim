@@ -13,6 +13,7 @@
     <header class="ust-bar">
         <div class="marka">Tarım Sistemi | Yönetim</div>
         <nav class="menu">
+            <a href="/">Ana sayfa</a>
             <a href="/admin/panel.php">Özet</a>
             <a href="/admin/ekipmanlar.php">Ekipmanlar</a>
             <a href="/admin/talepler.php">Talepler</a>

@@ -13,6 +13,7 @@
     <header class="ust-bar">
         <div class="marka">Tarım Sistemi | Kullanıcı</div>
         <nav class="menu">
+            <a href="/">Ana sayfa</a>
             <a href="/user/panel.php">Panel</a>
             <a href="/user/ekipmanlar.php">Ekipmanlar</a>
             <a href="/user/talep-olustur.php">Talep Oluştur</a>
