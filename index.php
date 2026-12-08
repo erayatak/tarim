@@ -37,7 +37,6 @@ require_once __DIR__ . '/includes/header.php';
 <section id="hakkinda" class="bolum hakkinda">
     <h3>Proje Hakkında</h3>
     <p>
-        Bu sistem, Sistem Analizi ve Tasarımı dersi kapsamında geliştirilmiştir.
         HTML, CSS, JavaScript, PHP ve MySQL teknolojileri kullanılarak 3 katmanlı mimariyle tasarlanmıştır.
     </p>
 </section>
